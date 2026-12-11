@@ -1,3 +1,3 @@
 # Host File Information
-- Last updated: 2026-12-10
-- Total domains blocked: 278870
+- Last updated: 2026-12-11
+- Total domains blocked: 279256
