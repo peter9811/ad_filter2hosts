@@ -37,9 +37,7 @@ jobs:
         run: bash tests/convert_test.sh
 
       - name: Generate hosts file
-        run: |
-          chmod +x ad_filter2hosts.sh
-          ./ad_filter2hosts.sh
+        run: bash ad_filter2hosts.sh
 
       - name: Update stats
         run: |
