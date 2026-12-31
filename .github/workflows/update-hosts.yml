@@ -7,13 +7,21 @@ on:
   workflow_dispatch:
     # Allow manual trigger from GitHub UI
 
+permissions:
+  contents: write
+
+concurrency:
+  # Never let a manual run overlap the scheduled one
+  group: update-hosts
+  cancel-in-progress: false
+
 jobs:
   update-hosts:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up Perl
         uses: shogo82148/actions-setup-perl@v1
@@ -25,14 +33,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y curl
 
+      - name: Run regression tests
+        run: bash tests/convert_test.sh
+
       - name: Generate hosts file
         run: |
           chmod +x ad_filter2hosts.sh
           ./ad_filter2hosts.sh
 
-      - name: Update README with stats
+      - name: Update stats
         run: |
-          echo "" >> hosts_filtered.txt
           LINE_COUNT=$(wc -l < hosts_filtered.txt)
           CURRENT_DATE=$(date '+%Y-%m-%d')
 
@@ -48,5 +58,8 @@ jobs:
           git add hosts_filtered.txt hosts_info.md
 
           # Only commit if there are changes
-          git diff --cached --exit-code || git commit -m "Update hosts file - $(date '+%Y-%m-%d')" 
+          git diff --cached --exit-code || git commit -m "Update hosts file - $(date '+%Y-%m-%d')"
+
+          # Rebase onto anything that landed while we were running, then push
+          git pull --rebase origin "${GITHUB_REF_NAME}"
           git push

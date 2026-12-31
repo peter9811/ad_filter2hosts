@@ -1,0 +1,3 @@
+# Normalize all text files to LF in the repository and in working trees,
+# so Windows checkouts don't introduce CRLF churn in generated files.
+* text=auto eol=lf
