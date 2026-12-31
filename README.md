@@ -44,11 +44,9 @@ Run `bash tests/convert_test.sh` (or just `perl convert.pl` with the fixture pip
 
 The tool comes pre-configured with these filter sources:
 
-- Energized Protection (Spark, Blu)
-- EasyList (EasyList, EasyPrivacy, Fanboy Annoyance)
-- Peter Lowe's Ad and tracking server list
+- OISD (small)
+- HaGeZi (Light)
 - Steven Black's hosts
-- AdGuard DNS filter (AdGuard DNS filter and FiltersRegistry DNS filter)
-- Disconnect.me (malvertising, ad, tracking)
+- Peter Lowe's Ad and tracking server list
 
 You can customize the sources by editing the `filter_list.lst` file.
